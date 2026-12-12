@@ -42,7 +42,11 @@ $ns attach-agent $n(0) $p1
 $ns attach-agent $n(5) $p2
 
 $ns connect $p1 $p2
+Agent/Ping instproc recv {from rtt} {
+    $self instvar node_
 
+    puts "Node [$node_ id] received ping answer from $from with round trip time $rtt ms"
+}
 # Start and stop CBR
 $ns at 0.5 "$cbr start"
 $ns at 4.5 "$cbr stop"
